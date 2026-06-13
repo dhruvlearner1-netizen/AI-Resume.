@@ -1,0 +1,6 @@
+{
+  "name": "AI Resume Scorer",
+  "description": "A professional AI-powered tool to score and improve resumes for ATS compatibility, skills alignment, and overall impact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

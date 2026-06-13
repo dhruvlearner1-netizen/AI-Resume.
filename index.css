@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,650;0,800;1,400;1,650&family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Lora", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Scrollbar Styles */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(140, 130, 115, 0.2);
+  border-radius: 0px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 130, 115, 0.4);
+}
+
+/* Print Stylesheet for PDF Export */
+@media print {
+  /* Hide all elements of the page except the printable canvas container */
+  body * {
+    visibility: hidden;
+  }
+  .print-canvas-wrapper, .print-canvas-wrapper * {
+    visibility: visible;
+  }
+  .print-canvas-wrapper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Force background colors and colors to render in printed media exactly as shown in preview */
+  html, body {
+    background: transparent !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Ensure the report section fills standard page widths fully */
+  .print-full {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  /* Break page cleanly between major segments if needed */
+  .print-page-break {
+    page-break-before: always !important;
+    margin-top: 1.5in !important;
+  }
+}
+
+/* Global Form Input Visibility Overrides */
+input, textarea, select {
+  color: #FFFFFF !important;
+  caret-color: #FFFFFF !important;
+}
+
+/* Placeholder visibility - override any dark-placeholder styles with high-contrast light gray */
+input::placeholder, 
+textarea::placeholder,
+.placeholder\:text-slate-500::placeholder,
+.placeholder\:text-slate-600::placeholder,
+.placeholder\:text-slate-650::placeholder,
+.placeholder\:text-slate-700::placeholder,
+.placeholder\:text-gray-400::placeholder,
+.placeholder\:text-gray-500::placeholder,
+.placeholder\:text-gray-600::placeholder,
+.placeholder\:text-gray-700::placeholder {
+  color: #cbd5e1 !important; /* light gray (slate-300) */
+  opacity: 0.9 !important;
+}
+
+/* Explicit placeholder selector for nested elements */
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder {
+  color: #cbd5e1 !important;
+  opacity: 0.9 !important;
+}
+
+input:-moz-placeholder,
+textarea:-moz-placeholder {
+  color: #cbd5e1 !important;
+  opacity: 0.9 !important;
+}
+
+input::-moz-placeholder,
+textarea::-moz-placeholder {
+  color: #cbd5e1 !important;
+  opacity: 0.9 !important;
+}
+
+input:-ms-input-placeholder,
+textarea:-ms-input-placeholder {
+  color: #cbd5e1 !important;
+  opacity: 0.9 !important;
+}
+
+/* Ensure select dropdown options have white text on a dark background */
+select option {
+  background-color: #0f172a !important; /* slate-900 deep dark */
+  color: #FFFFFF !important;
+}
+
+
